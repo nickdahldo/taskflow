@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Personal Task Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>TaskFlow</h1>
+      </div>
+
+      <nav class="nav-section">
+        <p class="nav-label">Views</p>
+        <button class="nav-btn active" data-view="inbox">📥 Inbox <span class="badge" id="count-inbox">0</span></button>
+        <button class="nav-btn" data-view="today">📅 Today <span class="badge" id="count-today">0</span></button>
+        <button class="nav-btn" data-view="upcoming">🗓️ Upcoming <span class="badge" id="count-upcoming">0</span></button>
+        <button class="nav-btn" data-view="completed">✅ Completed <span class="badge" id="count-completed">0</span></button>
+      </nav>
+
+      <nav class="nav-section">
+        <p class="nav-label">Projects</p>
+        <button class="project-btn active" data-project="All"># All Projects</button>
+        <button class="project-btn" data-project="Personal"><span class="dot dot-personal"></span> Personal</button>
+        <button class="project-btn" data-project="Work"><span class="dot dot-work"></span> Work</button>
+        <button class="project-btn" data-project="Health"><span class="dot dot-health"></span> Health</button>
+        <button class="project-btn" data-project="Learning"><span class="dot dot-learning"></span> Learning</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="theme-toggle" class="util-btn">🌙 Dark Mode</button>
+        <div class="backup-row">
+          <button id="export-btn" class="util-btn">⬇ Export</button>
+          <button id="import-btn" class="util-btn">⬆ Import</button>
+          <input type="file" id="import-file" accept=".json" hidden />
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Inbox</h2>
+          <p id="progress-text" class="subtitle">0 of 0 tasks completed</p>
+        </div>
+        <div class="search-wrap">
+          <input type="text" id="search-input" placeholder="Search tasks..." />
+        </div>
+      </header>
+
+      <!-- Progress Bar -->
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+
+      <!-- Status Filter Pills -->
+      <div class="filter-bar">
+        <div class="status-pills">
+          <button class="status-pill active" data-status="all">All</button>
+          <button class="status-pill" data-status="active">Active</button>
+          <button class="status-pill" data-status="completed">Completed</button>
+        </div>
+      </div>
+
+      <!-- Add / Edit Task Form -->
+      <form id="task-form" class="task-form">
+        <input type="text" id="task-title" placeholder="Add a task (e.g., Push first repo to GitHub)..." required />
+        <input type="text" id="task-notes" placeholder="Optional description or notes..." />
+        <div class="form-controls">
+          <input type="date" id="task-due" title="Due Date" />
+          <select id="task-priority" title="Priority">
+            <option value="4">P4 — Normal</option>
+            <option value="3">P3 — Medium</option>
+            <option value="2">P2 — High</option>
+            <option value="1">P1 — Urgent</option>
+          </select>
+          <select id="task-project" title="Project">
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="Health">Health</option>
+            <option value="Learning">Learning</option>
+          </select>
+          <div class="form-actions">
+            <button type="button" id="cancel-edit-btn" class="btn-secondary" hidden>Cancel</button>
+            <button type="submit" id="submit-btn" class="btn-primary">Add Task</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Task List -->
+      <ul id="task-list" class="task-list"></ul>
+      <div id="empty-state" class="empty-state" hidden>
+        <p>🎉 You're all caught up! Add a new task above to get started.</p>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
