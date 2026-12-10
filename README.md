@@ -3,7 +3,7 @@
 A clean, Todoist-inspired personal task tracker built with plain HTML, CSS, and JavaScript. All tasks are saved locally in your browser using `localStorage`.
 
 ## Live Demo
-👉 **[Try TaskFlow Live](https://YOUR-USERNAME.github.io/taskflow/)** *(replace `YOUR-USERNAME` after enabling GitHub Pages)*
+👉 **[Try TaskFlow Live](https://nickdahldo.github.io/taskflow/)** *(replace `YOUR-USERNAME` after enabling GitHub Pages)*
 
 ## Features
 - **Add, edit, delete, and complete tasks** with optional notes and due dates
@@ -19,4 +19,4 @@ A clean, Todoist-inspired personal task tracker built with plain HTML, CSS, and 
 ## Run Locally
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/YOUR-USERNAME/taskflow.git](https://github.com/YOUR-USERNAME/taskflow.git)
+   git clone [https://github.com/nickdahldo/taskflow.git](https://github.com/nickdahldo/taskflow.git)
